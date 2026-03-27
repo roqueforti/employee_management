@@ -3,8 +3,8 @@
     'name': 'Manajemen Karyawan (CRUD)',
     'version': '1.0',
     'category': 'Human Resources',
-    'summary': 'Modul sederhana untuk mengelola data karyawan - Seleksi Proyek',
-    'author': 'Kandidat Odoo',
+    'summary': 'Modul CRUD untuk mengelola data karyawan',
+    'author': 'Hilman Zahrawa Budiarto',
     'depends': ['base'],
     'data': [
         'security/ir.model.access.csv',
