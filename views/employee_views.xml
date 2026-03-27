@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_employee_tree" model="ir.ui.view">
+        <field name="name">hr.simple.employee.tree</field>
+        <field name="model">hr.simple.employee</field>
+        <field name="arch" type="xml">
+            <tree string="Daftar Karyawan">
+                <field name="nik"/>
+                <field name="name"/>
+                <field name="role"/>
+                <field name="department"/>
+                <field name="position"/>
+                <field name="level"/>
+                <field name="is_active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">hr.simple.employee.form</field>
+        <field name="model">hr.simple.employee</field>
+        <field name="arch" type="xml">
+            <form string="Formulir Karyawan">
+                <sheet>
+                    <field name="image" widget="image"
+                           class="oe_avatar"
+                           options="{'preview_image': 'image'}"/>
+                    <div class="oe_title">
+                        <label for="name" string="Nama Karyawan"/>
+                        <h1>
+                            <field name="name" placeholder="Masukkan Nama Lengkap..."/>
+                        </h1>
+                        <field name="nik" placeholder="NIK..."/>
+                    </div>
+
+                    <notebook>
+
+                        <page string="Identitas Pribadi" name="identity">
+                            <group>
+                                <group string="Data Diri">
+                                    <field name="gender"/>
+                                    <field name="birth_place"/>
+                                    <field name="birth_date"/>
+                                    <field name="phone"/>
+                                    <field name="address"/>
+                                </group>
+                                <group string="Social Media">
+                                    <field name="linkedin"/>
+                                    <field name="instagram"/>
+                                    <field name="facebook"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Autentikasi" name="auth">
+                            <group>
+                                <group>
+                                    <field name="role"/>
+                                    <field name="email"/>
+                                    <field name="password" password="True"/>
+                                    <field name="is_active"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Data Pekerjaan" name="work">
+                            <group>
+                                <group string="Posisi &amp; Level">
+                                    <field name="department"/>
+                                    <field name="job_title"/>
+                                    <field name="position"/>
+                                    <field name="level"/>
+                                    <field name="join_date"/>
+                                </group>
+                                <group string="Informasi Rekening">
+                                    <field name="basic_salary"
+                                           widget="monetary"
+                                           options="{'currency_field': false}"/>
+                                    <field name="bank_name"/>
+                                    <field name="account_number"/>
+                                    <field name="account_holder"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Riwayat Pendidikan" name="education">
+                            <field name="education_ids">
+                                <tree editable="bottom" string="Riwayat Pendidikan">
+                                    <field name="jenjang"/>
+                                    <field name="university"/>
+                                    <field name="major"/>
+                                    <field name="edu_status"/>
+                                    <field name="graduation_year"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Dokumen &amp; Arsip" name="documents">
+                            <group>
+                                <group string="KTP">
+                                    <field name="ktp_doc" widget="binary" filename="ktp_filename"/>
+                                    <field name="ktp_filename" invisible="1"/>
+                                </group>
+                                <group string="NPWP">
+                                    <field name="npwp_doc" widget="binary" filename="npwp_filename"/>
+                                    <field name="npwp_filename" invisible="1"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Dokumen Lainnya (Opsional)">
+                                    <field name="other_doc" widget="binary" filename="other_doc_filename"/>
+                                    <field name="other_doc_filename" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_employee_search" model="ir.ui.view">
+        <field name="name">hr.simple.employee.search</field>
+        <field name="model">hr.simple.employee</field>
+        <field name="arch" type="xml">
+            <search string="Cari Karyawan">
+                <field name="name"/>
+                <field name="nik"/>
+                <field name="email"/>
+                <separator/>
+                <filter name="active" string="Aktif" domain="[('is_active','=',True)]"/>
+                <filter name="inactive" string="Nonaktif" domain="[('is_active','=',False)]"/>
+                <separator/>
+                <filter name="employee" string="Employee" domain="[('role','=','employee')]"/>
+                <filter name="intern" string="Intern" domain="[('role','=','intern')]"/>
+                <filter name="freelance" string="Freelance" domain="[('role','=','freelance')]"/>
+                <group expand="0" string="Kelompokkan Berdasarkan">
+                    <filter name="group_dept" string="Departemen" context="{'group_by': 'department'}"/>
+                    <filter name="group_role" string="Role" context="{'group_by': 'role'}"/>
+                    <filter name="group_level" string="Level" context="{'group_by': 'level'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_employee_management" model="ir.actions.act_window">
+        <field name="name">Manajemen Karyawan</field>
+        <field name="res_model">hr.simple.employee</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_employee_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tambahkan data karyawan baru di sini.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_employee_root" name="Data Karyawan" sequence="10"/>
+    <menuitem id="menu_employee_list" name="Daftar Karyawan"
+              parent="menu_employee_root"
+              action="action_employee_management"
+              sequence="10"/>
+
+</odoo>
